@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 8 - JavaScript DOM</title>
+</head>
+<body>
+
+    <!-- QUESTION 1 -->
+    <h1>1. Change Background Colour</h1>
+
+    <button style="background-color:red; color:white;"
+        onclick="changeColor('red')">Red</button>
+
+    <button style="background-color:blue; color:white;"
+        onclick="changeColor('blue')">Blue</button>
+
+    <button style="background-color:green; color:white;"
+        onclick="changeColor('green')">Green</button>
+
+    <h3 id="result1">Selected Colour: None</h3>
+
+    <hr>
+
+    <!-- QUESTION 2 -->
+    <h1>2. Student Registration Form</h1>
+
+    <form onsubmit="displayInfo(event)">
+
+        <label>Student Name:</label>
+        <input type="text" id="studentName" required>
+
+        <br><br>
+
+        <label>Student ID:</label>
+        <input type="text" id="studentID" required>
+
+        <br><br>
+
+        <label>Email Address:</label>
+        <input type="email" id="email" required>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <h3>Student Information</h3>
+    <p id="result2"></p>
+
+    <hr>
+
+    <!-- QUESTION 3 -->
+    <h1>3. Programme Selection</h1>
+
+    <select id="programme" onchange="displayProgramme()">
+
+        <option value="">Select Programme</option>
+
+        <option value="FIA">Foundation in Arts</option>
+
+        <option value="FIC">Foundation in Computing</option>
+
+    </select>
+
+    <h3 id="programmeName"></h3>
+    <p id="programmeDescription"></p>
+
+    <hr>
+
+    <!-- QUESTION 4 -->
+    <h1>4. Student Description</h1>
+
+    <label>Enter Your Description:</label>
+
+    <br><br>
+
+    <textarea id="description"
+        rows="5"
+        cols="40"
+        oninput="countCharacters()"></textarea>
+
+    <p>Total Characters: <span id="count">0</span></p>
+
+    <script>
+
+        // QUESTION 1
+        function changeColor(color) {
+
+            document.body.style.backgroundColor = color;
+
+            document.getElementById("result1").innerHTML =
+                "Selected Colour: " + color;
+        }
+
+
+        // QUESTION 2
+        function displayInfo(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("studentName").value;
+
+            let studentID = document.getElementById("studentID").value;
+
+            let email = document.getElementById("email").value;
+
+            document.getElementById("result2").innerHTML =
+                "Student Name: " + name + "<br>" +
+                "Student ID: " + studentID + "<br>" +
+                "Email Address: " + email;
+        }
+
+
+        // QUESTION 3
+        function displayProgramme() {
+
+            let programme =
+                document.getElementById("programme").value;
+
+            if (programme == "FIA") {
+
+                document.getElementById("programmeName").innerHTML =
+                    "Foundation in Arts";
+
+                document.getElementById("programmeDescription").innerHTML =
+                    "This programme focuses on arts and humanities.";
+
+            } else if (programme == "FIC") {
+
+                document.getElementById("programmeName").innerHTML =
+                    "Foundation in Computing";
+
+                document.getElementById("programmeDescription").innerHTML =
+                    "This programme focuses on computing and technology.";
+
+            } else {
+
+                document.getElementById("programmeName").innerHTML = "";
+
+                document.getElementById("programmeDescription").innerHTML = "";
+            }
+        }
+
+
+        // QUESTION 4
+        function countCharacters() {
+
+            let text =
+                document.getElementById("description").value;
+
+            let total = text.length;
+
+            document.getElementById("count").innerHTML = total;
+        }
+
+    </script>
+
+</body>
+</html>
